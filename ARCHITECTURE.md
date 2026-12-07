@@ -1,6 +1,6 @@
 # Scarb.TO — architecture and product decisions
 
-This is the current *decision record*, not a claims-of-deployment ledger. For validated implementation status see [CURRENT_STATE.md](CURRENT_STATE.md); for agent requirements see [AGENTS.md](AGENTS.md).
+The [project pause and job ownership rules](AGENTS.md#project-pause-and-job-ownership) take precedence over earlier execution directions below. This is the current *decision record*, not a claims-of-deployment ledger. For validated implementation status see [CURRENT_STATE.md](CURRENT_STATE.md); for agent requirements see [AGENTS.md](AGENTS.md).
 
 ## Mission and experience
 
@@ -178,7 +178,7 @@ Ask: Does this sound like someone who truly loves digging into real data and has
 
 ##### Visual relationship
 
-Use the currently deployed visual assets while the separate branding exercise resolves the next logo and colours. Apply its owner-selected result through dot's existing release process; the UX investigation does not freeze the current mark or palette. The approved tagline is “Scarborough. I looked into it.” Functional contrast, readable text and non-colour information cues apply to both current and future assets.
+Use the currently deployed visual assets while the separate branding exercise resolves the next logo and colours. Apply its owner-selected result through the existing release process; the UX investigation does not freeze the current mark or palette. The approved tagline is “Scarborough. I looked into it.” Functional contrast, readable text and non-colour information cues apply to both current and future assets.
 
 ### Required complete-release result
 
@@ -201,9 +201,9 @@ The City lists West Rouge as neighbourhood **143**, which is present in the exis
 
 ### Owner-approved UX follow-through and operating model (12 November 2026)
 
-After the desktop/mobile investigation, the owner clarified neighbourhood map prominence, separate branding and newspaper work, automatic freshness, no recurring human curation and multiple saved public areas, then instructed **“Let's action as recommended.”** This authorises dot to integrate the practical UX corrections and clarified product requirements into the existing release. It does not automatically qualify new sources or turn every aspirational idea in the investigation into a current-release completion condition.
+After the desktop/mobile investigation, the owner clarified neighbourhood map prominence, separate branding and newspaper work, automatic freshness, no recurring human curation and multiple saved public areas, then instructed **“Let's action as recommended.”** This authorised the integration of the practical UX corrections and clarified product requirements into the existing release. It does not automatically qualify new sources or turn every aspirational idea in the investigation into a current-release completion condition.
 
-- **Single release owner:** dot coordinates implementation, shared files, required independent review, exact-candidate qualification, ordinary merge, existing Pages deployment, live verification and stabilization. Reconcile current main and unpublished work before starting. The original P0-P8 commitments, especially planning and permits, remain in scope.
+- **Single release owner:** after an explicit restart, the Codex release owner coordinates implementation, shared files, required independent review, exact-candidate qualification, ordinary merge, existing Pages deployment, live verification and stabilization. Reconcile current main and unpublished work before starting. The original P0-P8 commitments, especially planning and permits, remain in scope.
 - **Trust and coherent journeys first:** complete the six [already-approved corrections](https://github.com/justinpfisher/ScarbTO/pull/52#issuecomment-6833914740); address additional supported identity/provenance, accessibility, mobile entry, navigation, linked brief/RSS, sharing and recovery findings. Treat untested print/share/network/performance risks as focused verification targets, not proven defects. The [dated audit evidence](research/ux/2026-11-12-resident-ux.md) is an evidence appendix; `CURRENT_STATE.md` remains the delivery ledger.
 - **No recurring human content curation:** no manually maintained calendar, routine story selection/writing, original community-story production or moderated publication intake. Use qualified records and deterministic reusable generators. A newspaper editor choosing supplied material is the publisher's editorial work, not a recurring Scarb operating dependency. Normal technical maintenance, source-error investigation and required development reviews remain necessary.
 - **Freshness is source-specific:** qualify actual coverage, rights, timestamps, sustainable refresh and expiry/cancellation/correction handling. Detect failed or stale updates, retain last-good evidence and suppress unsupported current claims. A successful download is not new information; upstream publication timing cannot be guaranteed. Do not fill source gaps with invented data or an ongoing manual-content job.
@@ -220,7 +220,7 @@ The minimum useful workflow is **choose coverage and edition period → preview 
 
 Preserve source attribution and map/asset reuse rights; web display permission is not automatically print redistribution permission. Include covered dates, information cut-off, edition/version and a stable web reference or QR code. Issued editions are dated evidence: preserve their identity and record corrections rather than silently replacing their history. Quiet periods create no invented news. Never turn incomplete inspection evidence into a comprehensive-sounding print summary, historical beach samples into current advice, division counts into neighbourhood incidents or a newly imported record into a claimed business opening.
 
-Coordinate this separately scoped follow-on with P3/P6/P7; it is not a new acceptance gate for the original 1 November resident release. Dot can progress shared data, templates, links and generic export structure while publication-specific specifications and selected brand assets are pending. Continue unrelated fixes; only affected final profiles/artwork depend on those separate exercises. Routine browser Print remains a separate function whose current-result versus complete-area scope must be explicit.
+Coordinate this separately scoped follow-on with P3/P6/P7; it is not a new acceptance gate for the original 1 November resident release. On restart, the release owner can progress shared data, templates, links and generic export structure while publication-specific specifications and selected brand assets are pending. Continue unrelated fixes; only affected final profiles/artwork depend on those separate exercises. Routine browser Print remains a separate function whose current-result versus complete-area scope must be explicit.
 
 ### Execution packages and dependency order
 
