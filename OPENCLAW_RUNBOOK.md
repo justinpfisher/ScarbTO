@@ -2,7 +2,7 @@
 
 ## Read the exact candidate first
 
-- Dot is the sole coordinator for the existing Scarb.TO release queue; assign one writer per shared file set. `scarb-release` is a scoped release broker, not a second coordinator or a grant of new authority.
+- Apply the [project pause and job ownership rules](AGENTS.md#project-pause-and-job-ownership) before any dispatch. On explicit restart, the Codex owner uses the existing Scarb.TO release queue and assigns one writer per shared file set. `scarb-release` retains its exact authorised broker operations.
 - Every coordinator and reviewer must explicitly open [AGENTS.md](AGENTS.md), [ARCHITECTURE.md](ARCHITECTURE.md), [CURRENT_STATE.md](CURRENT_STATE.md) and the [publishing workflow](.github/workflows/refresh-and-publish.yml) on their exact candidate. A working directory does not load instructions.
 - Reconcile the latest owner-approved scope and wording with current main, pending work, actual Actions evidence and live verification. Keep prepared, reviewed, tested, merged, deployed and live separate.
 - This guide was prepared on main `561ab25293d8bb4b1d88e8c72221bdbe0e9192a6`. CURRENT_STATE is a November 12 checkpoint, not a live monitor. Recheck current status before release; this documentation change proves no new deployment.
@@ -19,7 +19,7 @@
 
 ## Use the existing release path
 
-- Dot retains coordination; ask `scarb-release` only for the exact authorised release operation and its evidence. Do not duplicate the release queue, alter protected policy, add credentials/paid services or invent recurring manual editorial work.
+- The Codex job owner asks `scarb-release` only for the exact authorised release operation and its evidence. Do not duplicate the release queue, alter protected policy, add credentials/paid services or invent recurring manual editorial work.
 - Qualify the exact head with relevant checks; trusted-main tests use `[self-hosted, Windows, X64, scarbto-gmktec]`. Keep untrusted public PR code off the persistent runner. No routine hosted fallback; retain all existing source, access, review and runner holds.
 - The workflow serialises `scarbto-pages` without cancelling the running job. Its hosted refresh/Pages job is the existing narrow exception and requires successful GMKtec tests; it is not permission for other hosted processing.
 - Root-only runbook/AGENTS edits do not match the publishing workflow's push paths. Do not claim they automatically dispatch, deploy or activate a Gateway.

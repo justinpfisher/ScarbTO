@@ -2,20 +2,20 @@
 
 **Decision date:** Thursday, November 12, 2026.  
 **Status:** Owner-approved scope and implementation handoff; not a claim of implementation, source qualification, partnership, deployment or live verification.  
-**Coordinator:** Dot, sole release coordinator and shared-file integration owner.  
+**On restart:** The Codex release owner uses the single release queue under the [project pause and job ownership rules](AGENTS.md#project-pause-and-job-ownership).  
 **Relationship:** Approved follow-on to P3/P6/P7, alongside the existing resident-release commitments. This is not a new acceptance gate for the original November 1 release.
 
 ## 1. Authority, purpose and existing decisions
 
 The owner selected a recurring, preferably free community editorial contribution; a combination of local updates and a neighbourhood snapshot; a publication-led feature powered by Scarb.TO; automatic generation with publisher approval; and a self-service feature for any supported neighbourhood. They subsequently approved reusable custom boundaries for community newspapers and organisations, website embeds, and an automatically composed Scarb update describing changes since the previous edition within a hard word or character limit. Final instruction: “Great. Let's lock this in. Do what you need to do within the chat. Save what's needed to lock it into the repository, and provide me a handoff prompt to give to Dot to coordinate the implementation.”
 
-This document records that approved result. Dot chooses the smallest technical implementation consistent with [AGENTS.md](AGENTS.md), [ARCHITECTURE.md](ARCHITECTURE.md), existing source contracts and current release evidence in [CURRENT_STATE.md](CURRENT_STATE.md). Field names and file organisation below describe required meanings, not a mandated new framework. Preserve source integrity, existing independent review, exact-candidate qualification, runner restrictions, ordinary merge, Pages deployment, live verification and stabilization.
+This document records that approved result. After restart the Codex owner chooses the smallest technical implementation consistent with [AGENTS.md](AGENTS.md), [ARCHITECTURE.md](ARCHITECTURE.md), existing source contracts and current release evidence in [CURRENT_STATE.md](CURRENT_STATE.md). Field names and file organisation below describe required meanings, not a mandated new framework. Preserve source integrity, existing independent review, exact-candidate qualification, runner restrictions, ordinary merge, Pages deployment, live verification and stabilization.
 
 Scarborough residents remain the primary audience. Community organisations and publishers reuse the same qualified information; this is not a separate newsroom, original-reporting programme, CMS or data-acquisition programme. DineSafe correctness and freshness remain the first source priority; qualify further feeds one at a time. Do not substitute this feature for the already-approved planning/permit commitments, repeat completed fixes, or hold unrelated improvements for newspaper specifications.
 
 Target incremental recurring cost C$0; ceiling C$25/month. Preserve the overall 2–4-hour weekly maintenance target. No new paid APIs/services, monthly owner story-writing or content approval duty, external outreach, publication purchases, partner claims or access/security changes are authorised. Normal technical maintenance and required development review remain necessary. Publisher proof approval is the publisher's work, not a Scarb.TO curation queue.
 
-Use the latest owner-approved Scarb voice for every generated heading, control, article, source explanation, legal/fine print and accessibility string. Use Canadian English and readable verified weekday dates where an individual date is shown; preserve precise structured timestamps separately. Adopt the separately approved visual identity through Dot's existing brand work; do not reopen the identity decision or invent a newspaper-specific replacement.
+Use the latest owner-approved Scarb voice for every generated heading, control, article, source explanation, legal/fine print and accessibility string. Use Canadian English and readable verified weekday dates where an individual date is shown; preserve precise structured timestamps separately. Adopt the separately approved visual identity through the existing brand work; do not reopen the identity decision or invent a newspaper-specific replacement.
 
 ## 2. One information pipeline, three presentations
 
@@ -132,7 +132,7 @@ The feature belongs editorially to the publication, with a modest Scarb.TO infor
 
 A finalised print package is immutable evidence: retain its chosen facts, geography, settings, data/history references, precise cut-offs, generation time and final wording. Subsequent source updates do not silently replace it. Corrections create an explicit revision and explanation while preserving the original edition identity and factual history; explain boundary/template-only revisions too. A hash without retained supporting content is not sufficient recovery.
 
-Provide a stable version-pinned evidence/edition web reference and a current corrections route. A QR pointing only to today's changing neighbourhood page is not an adequate record of the printed claims. Dot must prove the supported static/file-based route for retaining/reconstructing the cited evidence and issued editions; do not claim durable public archival of arbitrary client-generated text until it actually exists.
+Provide a stable version-pinned evidence/edition web reference and a current corrections route. A QR pointing only to today's changing neighbourhood page is not an adequate record of the printed claims. The release owner must prove the supported static/file-based route for retaining/reconstructing the cited evidence and issued editions; do not claim durable public archival of arbitrary client-generated text until it actually exists.
 
 The initial no-account implementation may retain a publisher's finalised copy and receipt in browser storage plus a downloadable/importable package, anchored to immutable public source releases. Clearly distinguish local publisher state from an officially archived Scarb.TO edition. Do not expose private draft copy or invent a central authenticated publication registry. Named static editions and source releases should be generated/retained through the existing validated build, not a new monthly owner commit or curation duty. Implement the minimum automatic retention needed for accurate citations, corrections and reproduction; no separate database by default.
 
@@ -176,7 +176,7 @@ The system is reusable for additional Scarborough organisations; that does not c
 
 ## 11. Integration sequence and acceptance evidence
 
-Use the existing queue and `CURRENT_STATE.md`, not another project tracker or competing release. Dot may deliver working increments, but must retain the complete approved result through stabilization.
+Use the existing queue and `CURRENT_STATE.md`, not another project tracker or competing release. The release owner may deliver working increments, but must retain the complete approved result through stabilization.
 
 | Increment | Minimum useful result |
 | --- | --- |
@@ -206,7 +206,7 @@ Existing reusable components include the neighbourhood page generator, qualified
 
 Coordination is recorded on [PR #54](https://github.com/justinpfisher/ScarbTO/pull/54#issuecomment-6836479747). This authoring chat adds only this new root specification to a documentation branch. It does not change shared architecture/state/agent files, application code, source data, generators, dependencies, workflows, runner configuration or production. No independent implementation review, project tests, deployment or live feature verification is claimed.
 
-### Dot's first integration actions
+### First integration actions after an explicit restart
 
 - Reconcile this owner-approved record with current work. Complete the ordinary documentation review and integrate it; do not ask the owner to choose these product decisions again.
 - In the existing `ARCHITECTURE.md` community-newspaper section, link this specification and replace the now-outdated “coverage/profile behaviour still to be decided” framing with the approved print/embed/edition-aware scope. Preserve the separate-follow-on boundary and all original release commitments.
