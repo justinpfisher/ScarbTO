@@ -161,14 +161,20 @@ function fixture(count = 1, ready = true) {
   };
 }
 
-async function loadApp(snapshot,{selectedFetch,neighbourhoodFetch} = {}) {
+async function loadApp(snapshot,{selectedFetch,neighbourhoodFetch,now} = {}) {
   const document = new FakeDocument();
   let map;
+  const NativeDate=globalThis.Date;
+  if(now)globalThis.Date=class extends NativeDate{
+    constructor(...args){super(...(args.length?args:[now]));}
+    static now(){return new NativeDate(now).getTime();}
+  };
   const prior = {
     document:globalThis.document,
     localStorage:globalThis.localStorage,
     fetch:globalThis.fetch,
     maplibregl:globalThis.maplibregl,
+    Date:NativeDate,
   };
   globalThis.document = document;
   globalThis.localStorage = {
@@ -426,7 +432,7 @@ test('production render path handles an initial not-ready snapshot', async () =>
 });
 
 test('production render path handles zero matching records without turning into a load error', async () => {
-  const app = await loadApp(fixture());
+  const app = await loadApp(fixture(),{now:'2026-10-27T12:00:00.000Z'});
   try {
     app.document.getElementById('search').value='no matching place';
     app.document.getElementById('search').dispatch('input');
@@ -639,7 +645,7 @@ test('hiding selected-calls view aborts its in-flight request and discards count
 
 test('resetting selected calls aborts its request and clears its expiry lifecycle', async () => {
   const transport=selectedTransport({delayFirst:true});
-  const app=await loadApp(fixture(),{selectedFetch:transport.fetchImpl});
+  const app=await loadApp(fixture(),{selectedFetch:transport.fetchImpl,now:'2026-10-27T12:00:00.000Z'});
   try {
     app.document.tabs.find(tab=>tab.dataset.mode==='selected-calls').click();
     await new Promise(resolve=>setTimeout(resolve,0));
