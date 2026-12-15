@@ -248,7 +248,7 @@ async function exerciseViewport(browser, origin, {name, width, height, mobile}) 
   assert.equal(boundaryState.hasBoundaryLayer,true);
   assert.equal(boundaryState.hasMaskLayer,true);
   assert.ok(boundaryState.camera[0][0]<=-79.3413178929128&&boundaryState.camera[0][1]<=43.6716713902779&&boundaryState.camera[1][0]>=-79.115243188678&&boundaryState.camera[1][1]>=43.8554571861712,'initial camera fits the complete official display boundary');
-  if (mobile) await page.getByRole('button', {name: 'Filters'}).click();
+  if (mobile) await page.getByRole('button', {name: 'Filters', exact: true}).click();
   await page.getByRole('button', {name: 'All places'}).click();
   await page.getByRole('button', {name: 'Fixture Cafe'}).waitFor();
   assert.equal(await page.getByRole('button', {name: 'Fixture Bakery'}).count(), 1, `${name}: synthetic records are listed`);
@@ -371,11 +371,12 @@ async function exerciseViewport(browser, origin, {name, width, height, mobile}) 
   return dimensions;
 }
 
-async function openScenario(browser, origin, routeOptions = {}, {width = 1280, height = 900, initialMode = null} = {}) {
+async function openScenario(browser, origin, routeOptions = {}, {width = 1280, height = 900, initialMode = null, now = null} = {}) {
   const context = await browser.newContext({viewport: {width, height}});
   const page = await context.newPage();
   const pageErrors = [];
   page.on('pageerror', error => pageErrors.push(error.message));
+  if (now) await page.clock.install({time: now});
   if (initialMode) await page.addInitScript(mode => localStorage.setItem('scarbto-filters-v1', JSON.stringify({mode})), initialMode);
   const isBeachResponseSent = await installLocalRoutes(page, origin, routeOptions);
   await page.goto(origin, {waitUntil: 'domcontentloaded'});
@@ -498,7 +499,7 @@ test('independent feed failures do not suppress the other rendered view', {timeo
       longitude: -79.255, latitude: 43.775, neighbourhood: 'Agincourt',
     })),
   };
-  const paging = await openScenario(browser, origin, {snapshotBody: manyRecords}, {initialMode: 'all'});
+  const paging = await openScenario(browser, origin, {snapshotBody: manyRecords}, {initialMode: 'all', now: new Date('2026-10-27T12:00:00Z')});
   t.after(() => paging.context.close());
   await paging.page.locator('.record-item[data-id="page-001"]').waitFor();
   assert.equal(await paging.page.locator('.record-item').count(), 80);
@@ -508,7 +509,7 @@ test('independent feed failures do not suppress the other rendered view', {timeo
   assert.equal(await paging.page.locator('.record-item[data-id="page-082"]').isVisible(), true);
   assert.deepEqual(paging.pageErrors, []);
 
-  const delayedBeach = await openScenario(browser, origin, {beachDelayMs: 5_000}, {initialMode: 'all'});
+  const delayedBeach = await openScenario(browser, origin, {beachDelayMs: 5_000}, {initialMode: 'all', now: new Date('2026-10-27T12:00:00Z')});
   t.after(() => delayedBeach.context.close());
   await delayedBeach.page.getByRole('button', {name: 'Fixture Cafe'}).waitFor({timeout: 2_000});
   assert.equal(delayedBeach.isBeachResponseSent(), false, 'DineSafe view is available while the independent beach request is still pending');
@@ -663,6 +664,7 @@ test('MapLibre module failure still boots accessible DineSafe and beach views', 
   const page = await context.newPage();
   const pageErrors = [];
   page.on('pageerror', error => pageErrors.push(error.message));
+  await page.clock.install({time: new Date('2026-10-27T12:00:00Z')});
   await installLocalRoutes(page, origin, {maplibreFailure: true});
   await page.goto(origin, {waitUntil: 'domcontentloaded'});
   await page.locator('#map-fallback:not([hidden])').waitFor();
@@ -687,7 +689,7 @@ test('selected calls render only after explicit selection and clear after leavin
     await traceSelectedCalls(page);
     await installLocalRoutes(page,origin,{selectedCalls:true,onSelectedCallsRequest:()=>requests++});
     await page.goto(origin,{waitUntil:'domcontentloaded'});await waitForMap(page);
-    if(viewport.isMobile)await page.getByRole('button',{name:'Filters'}).click();
+    if(viewport.isMobile)await page.getByRole('button',{name:'Filters',exact:true}).click();
     assert.equal(requests,0,'the client is idle until the selected-calls view is opened');
     const firstRequest=waitForSelectedCallsRequest(page);
     await page.getByRole('button',{name:'Police calls by division'}).click();
