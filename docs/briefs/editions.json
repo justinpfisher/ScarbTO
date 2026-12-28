@@ -55,6 +55,20 @@
       "event_count": 385,
       "content_sha256": "d71fb79a414da13e2384b4da3de63abe5dfc602b03710c6dc53fab75abcabda6",
       "html_sha256": "8c286dfa315159d0a207f13042050c38e653f573b6a22accdf01eb68cbd47635"
+    },
+    {
+      "id": "dinesafe-weekly-2026-12-21",
+      "path": "briefs/2026-12-21/",
+      "period_start": "2026-12-21",
+      "period_end": "2026-12-27",
+      "revision": 1,
+      "render_version": 3,
+      "generated_at": "2026-12-28T20:54:08.492998+00:00",
+      "revised_at": null,
+      "correction_explanation": null,
+      "event_count": 43,
+      "content_sha256": "957237b4f31a0063b7b071d784127cdb5763911f936290cbe0c17970cb994938",
+      "html_sha256": "b0d77fa59fa9b218d437bbe8edda986858013139fa181a70031aa79360026c85"
     }
   ]
 }
